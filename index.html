@@ -1,0 +1,339 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lawu Task Ascent - Ekspedisi Produktivitas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&family=JetBrains+Mono&display=swap');
+
+        :root {
+            --lawu-dark: #1a1c1e;
+            --lawu-forest: #2d3a3a;
+            --lawu-gold: #d4a373;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f0f2f0;
+            color: var(--lawu-dark);
+        }
+
+        .mystic-overlay {
+            background: linear-gradient(rgba(26, 28, 30, 0.8), rgba(45, 58, 58, 0.9)), 
+                        url('https://images.unsplash.com/photo-1589182397057-b163ce158f33?auto=format&fit=crop&q=80&w=1600');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+        @keyframes climbEffect {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-climb { animation: climbEffect 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        
+        .priority-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- HALAMAN LOGIN (BASECAMP) -->
+    <div id="login-section" class="mystic-overlay flex items-center justify-center min-h-screen p-4">
+        <div class="w-full max-w-md glass-panel rounded-[2.5rem] shadow-2xl overflow-hidden p-10 animate-climb">
+            <div class="text-center mb-10">
+                <div class="inline-flex items-center justify-center w-20 h-20 bg-stone-800 rounded-3xl mb-4 shadow-xl rotate-3 transform hover:rotate-0 transition-transform">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-orange-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3l8 18H4L12 3z" />
+                    </svg>
+                </div>
+                <h1 class="text-3xl font-extrabold text-stone-900 tracking-tight">Portal Lawu</h1>
+                <p class="text-stone-500 text-sm mt-2 font-medium">Registrasi pendaki sebelum menuju puncak.</p>
+            </div>
+
+            <form onsubmit="event.preventDefault(); handleLogin();" class="space-y-6">
+                <div class="space-y-2">
+                    <label class="text-[10px] font-black text-stone-500 uppercase tracking-[0.2em] ml-2">Identitas Pendaki</label>
+                    <input type="text" id="username" value="admin" class="w-full bg-stone-100 border-none rounded-2xl p-4 outline-none focus:ring-2 focus:ring-stone-400 transition-all font-mono text-sm" placeholder="Username">
+                </div>
+                <div class="space-y-2">
+                    <label class="text-[10px] font-black text-stone-500 uppercase tracking-[0.2em] ml-2">Sandi Rahasia</label>
+                    <input type="password" id="password" value="admin" class="w-full bg-stone-100 border-none rounded-2xl p-4 outline-none focus:ring-2 focus:ring-stone-400 transition-all font-mono text-sm" placeholder="Password">
+                </div>
+                <button type="submit" class="w-full bg-stone-800 hover:bg-stone-900 text-white font-bold py-4 rounded-2xl transition-all shadow-lg transform hover:-translate-y-1">
+                    MULAI PENDAKIAN
+                </button>
+            </form>
+            <p id="login-error" class="text-red-600 text-xs mt-4 text-center hidden font-bold">Jalur ditutup: Kredensial tidak valid.</p>
+        </div>
+    </div>
+
+    <!-- DASHBOARD ADMIN (SUMMIT DASHBOARD) -->
+    <div id="dashboard-section" class="hidden flex flex-col lg:flex-row min-h-screen bg-[#eef1ef]">
+        
+        <!-- Sidebar - Pos Pendakian -->
+        <aside class="w-full lg:w-80 bg-stone-900 text-stone-300 flex flex-col">
+            <div class="p-8 border-b border-stone-800">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-orange-400 rounded-xl flex items-center justify-center shadow-lg shadow-orange-900/20">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-stone-900" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M12 1.586l-4 4v12.828l4-4V1.586zm-6 4l-4 4v12.828l4-4V5.586zm10 0l4 4v12.828l4-4V5.586z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="block font-black text-xl text-white leading-none">Lawu.OS</span>
+                        <span class="text-[10px] text-stone-500 font-mono">v.3265.MDPL</span>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="flex-1 p-6 space-y-2">
+                <div class="text-[10px] uppercase tracking-[0.3em] text-stone-600 font-black mb-6 px-4">Menu Utama</div>
+                <button class="w-full flex items-center space-x-4 p-4 bg-orange-400/10 text-orange-400 rounded-2xl font-bold border border-orange-400/20 transition-all">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+                    <span>Log Tugas</span>
+                </button>
+                
+                <div class="mt-12 p-6 bg-stone-800/40 rounded-3xl border border-stone-800">
+                    <div class="text-xs text-stone-500 font-bold mb-2">ELEVASI SAAT INI</div>
+                    <div id="stat-total" class="text-3xl font-black text-white font-mono tracking-tighter">0 MDPL</div>
+                    <div class="w-full bg-stone-800 h-1.5 rounded-full mt-4 overflow-hidden">
+                        <div id="elevation-bar" class="bg-orange-400 h-full transition-all duration-1000" style="width: 0%"></div>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="p-6">
+                <button onclick="handleLogout()" class="w-full p-4 rounded-2xl text-stone-500 hover:bg-stone-800 hover:text-white transition-all flex items-center justify-center space-x-2 text-xs font-black uppercase tracking-widest">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7"></path></svg>
+                    <span>Turun Gunung</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="flex-1 p-6 lg:p-12 overflow-y-auto max-h-screen">
+            <header class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div>
+                    <h2 class="text-4xl font-black text-stone-900 tracking-tight">Peta Ekspedisi</h2>
+                    <p class="text-stone-500 font-medium">Selesaikan rintangan untuk mencapai Puncak Hargo Dumilah.</p>
+                </div>
+                <div class="bg-white px-6 py-3 rounded-2xl border border-stone-200 shadow-sm flex items-center space-x-4">
+                    <div class="text-right">
+                        <span class="block text-[10px] font-black text-stone-400 uppercase leading-none">Pendaki</span>
+                        <span class="text-sm font-bold text-stone-700">Prabowo_Admin</span>
+                    </div>
+                    <div class="w-10 h-10 bg-stone-100 rounded-full flex items-center justify-center border-2 border-white ring-2 ring-stone-100 overflow-hidden">
+                         <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Lawu" alt="Avatar">
+                    </div>
+                </div>
+            </header>
+
+            <!-- Task Input Area -->
+            <section class="mb-12">
+                <div class="bg-white p-2 rounded-[2.5rem] shadow-xl shadow-stone-200/50 flex flex-col lg:flex-row gap-2">
+                    <input type="text" id="task-name" placeholder="Apa rintangan berikutnya? (Contoh: Bawa logistik ke Pos 3)" class="flex-1 bg-transparent border-none px-8 py-4 outline-none text-stone-700 font-medium placeholder-stone-300">
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <select id="task-priority" class="bg-stone-50 border-none rounded-3xl px-6 py-4 outline-none text-sm font-bold text-stone-600 cursor-pointer hover:bg-stone-100 transition-colors">
+                            <option value="tinggi">Jalur Ekstrim (Tinggi)</option>
+                            <option value="sedang" selected>Tanjakan (Sedang)</option>
+                            <option value="rendah">Jalur Landai (Rendah)</option>
+                        </select>
+                        <button onclick="addTask()" class="bg-stone-900 hover:bg-stone-800 text-white font-black px-10 py-4 rounded-3xl transition-all shadow-lg active:scale-95 flex items-center justify-center space-x-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 4v16m8-8H4"></path></svg>
+                            <span>TAMBAHKAN</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Task Grid -->
+            <section>
+                <div class="flex items-center space-x-4 mb-8">
+                    <h3 class="font-black text-stone-400 uppercase tracking-[0.2em] text-xs">Antrean Rintangan</h3>
+                    <div class="h-px flex-1 bg-stone-200"></div>
+                </div>
+                
+                <div id="task-container" class="grid grid-cols-1 gap-4">
+                    <!-- Empty State -->
+                    <div id="empty-state" class="text-center py-24 bg-white/40 border-2 border-dashed border-stone-200 rounded-[3rem]">
+                        <div class="w-20 h-20 bg-stone-50 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <svg class="w-10 h-10 text-stone-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+                        </div>
+                        <h4 class="text-stone-500 font-bold">Langit Cerah di Lawu</h4>
+                        <p class="text-stone-400 text-sm mt-1">Belum ada rintangan yang terdeteksi di radar.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // --- Programmer Logic ---
+        let tasks = JSON.parse(localStorage.getItem('lawu_missions')) || [];
+        const loginSection = document.getElementById('login-section');
+        const dashboardSection = document.getElementById('dashboard-section');
+
+        // --- Authentication Logic ---
+        function handleLogin() {
+            const u = document.getElementById('username').value;
+            const p = document.getElementById('password').value;
+            const err = document.getElementById('login-error');
+
+            if (u === 'admin' && p === 'admin') {
+                err.classList.add('hidden');
+                loginSection.classList.add('hidden');
+                dashboardSection.classList.remove('hidden');
+                renderTasks();
+            } else {
+                err.classList.remove('hidden');
+                // Adding a quick shake effect
+                const loginCard = loginSection.querySelector('.glass-panel');
+                loginCard.classList.add('translate-x-2');
+                setTimeout(() => loginCard.classList.remove('translate-x-2'), 100);
+            }
+        }
+
+        function handleLogout() {
+            loginSection.classList.remove('hidden');
+            dashboardSection.classList.add('hidden');
+            document.getElementById('password').value = '';
+        }
+
+        // --- CRUD Operations ---
+        function addTask() {
+            const nameInput = document.getElementById('task-name');
+            const prioInput = document.getElementById('task-priority');
+
+            if (!nameInput.value.trim()) {
+                nameInput.placeholder = "Tolong isi rintangannya!";
+                setTimeout(() => nameInput.placeholder = "Apa rintangan berikutnya?", 2000);
+                return;
+            }
+
+            const mission = {
+                id: Date.now(),
+                title: nameInput.value,
+                priority: prioInput.value,
+                time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }),
+                status: 'active'
+            };
+
+            tasks.unshift(mission);
+            updateStorage();
+            renderTasks();
+            nameInput.value = '';
+        }
+
+        function deleteTask(id) {
+            tasks = tasks.filter(t => t.id !== id);
+            updateStorage();
+            renderTasks();
+        }
+
+        function toggleTask(id) {
+            tasks = tasks.map(t => {
+                if (t.id === id) {
+                    return { ...t, status: t.status === 'done' ? 'active' : 'done' };
+                }
+                return t;
+            });
+            updateStorage();
+            renderTasks();
+        }
+
+        function updateStorage() {
+            localStorage.setItem('lawu_missions', JSON.stringify(tasks));
+        }
+
+        // --- UI Rendering ---
+        function renderTasks() {
+            const container = document.getElementById('task-container');
+            const empty = document.getElementById('empty-state');
+            const statTotal = document.getElementById('stat-total');
+            const elevationBar = document.getElementById('elevation-bar');
+
+            // Clear items
+            const oldItems = container.querySelectorAll('.mission-card');
+            oldItems.forEach(i => i.remove());
+
+            if (tasks.length === 0) {
+                empty.classList.remove('hidden');
+                statTotal.innerText = "0 MDPL";
+                elevationBar.style.width = "0%";
+            } else {
+                empty.classList.add('hidden');
+                
+                // Elevation logic (max 3265 MDPL)
+                const completedCount = tasks.filter(t => t.status === 'done').length;
+                const progress = tasks.length > 0 ? (completedCount / tasks.length) : 0;
+                const currentElevation = Math.round(progress * 3265);
+                
+                statTotal.innerText = `${currentElevation} MDPL`;
+                elevationBar.style.width = `${progress * 100}%`;
+
+                tasks.forEach(task => {
+                    const card = document.createElement('div');
+                    card.className = `mission-card animate-climb bg-white p-6 rounded-[2rem] border border-stone-100 shadow-sm flex items-center justify-between group transition-all hover:shadow-lg ${task.status === 'done' ? 'bg-stone-50 border-transparent opacity-60' : ''}`;
+                    
+                    let pColor = "";
+                    let pLabel = "";
+                    switch(task.priority) {
+                        case 'tinggi': 
+                            pColor = "bg-red-500"; 
+                            pLabel = "EKSTRIM";
+                            break;
+                        case 'sedang': 
+                            pColor = "bg-orange-400"; 
+                            pLabel = "TANJAKAN";
+                            break;
+                        default: 
+                            pColor = "bg-green-500"; 
+                            pLabel = "LANDAI";
+                    }
+
+                    card.innerHTML = `
+                        <div class="flex items-center space-x-6">
+                            <button onclick="toggleTask(${task.id})" class="w-8 h-8 rounded-full border-2 border-stone-200 flex items-center justify-center transition-all ${task.status === 'done' ? 'bg-stone-800 border-stone-800' : 'hover:border-stone-800'}">
+                                ${task.status === 'done' ? '<svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>' : ''}
+                            </button>
+                            <div>
+                                <h4 class="font-bold text-stone-800 ${task.status === 'done' ? 'line-through text-stone-400' : ''}">${task.title}</h4>
+                                <div class="flex items-center space-x-3 mt-1">
+                                    <div class="flex items-center space-x-1.5">
+                                        <div class="priority-dot ${pColor}"></div>
+                                        <span class="text-[9px] font-black text-stone-400 uppercase tracking-widest">${pLabel}</span>
+                                    </div>
+                                    <span class="text-[10px] text-stone-300 font-mono italic">Log: ${task.time}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <button onclick="deleteTask(${task.id})" class="p-3 text-stone-200 hover:text-red-500 transition-colors opacity-0 group-hover:opacity-100">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                            </button>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+            }
+        }
+    </script>
+</body>
+</html>
+
+```
+                  
